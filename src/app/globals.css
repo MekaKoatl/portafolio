@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+/**
+ * Colores de cada tema. El tema activo lo marca el atributo
+ * `data-theme` de <html>: "dark" (por defecto) o "light".
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --desk: #002132;
+  --star: #3a5560;
+  --orb: #f8f6df;
+  --orb-border: transparent;
+  --frame: #020315;
+  --frame-text: #ffffff;
+  --frame-border: #ffffff;
+  --panel: #003e5f;
+  --panel-text: #ffffff;
+  --panel-border: #ffffff;
+  --taskbar: #020315;
+  --taskbar-text: #ffffff;
+  --taskbar-border: #ffffff;
+  --lens-handle: #55abaa;
 }
 
+:root[data-theme="light"] {
+  --desk: #003e5f;
+  --star: #3e6c86;
+  --orb: #ffd306;
+  --orb-border: #002132;
+  --frame: #c0c0be;
+  --frame-text: #020315;
+  --frame-border: #020315;
+  --panel: #ffffff;
+  --panel-text: #020315;
+  --panel-border: #020315;
+  --taskbar: #c0c0c0;
+  --taskbar-text: #020315;
+  --taskbar-border: #020315;
+  --lens-handle: #003e5f;
+}
+
+/* Convierte las variables en clases de Tailwind: bg-desk, text-panel-text, border-frame-border… */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-plex-mono);
+  --color-desk: var(--desk);
+  --color-orb: var(--orb);
+  --color-orb-border: var(--orb-border);
+  --color-frame: var(--frame);
+  --color-frame-text: var(--frame-text);
+  --color-frame-border: var(--frame-border);
+  --color-panel: var(--panel);
+  --color-panel-text: var(--panel-text);
+  --color-panel-border: var(--panel-border);
+  --color-taskbar: var(--taskbar);
+  --color-taskbar-text: var(--taskbar-text);
+  --color-taskbar-border: var(--taskbar-border);
+  --color-accent: #55abaa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Fondo de estrellas: una capa fija del color --star, recortada con una
+ * máscara SVG de 360 px que se repite. Con máscara, el color sale de la
+ * variable y cambia solo con el tema.
+ */
+.starfield::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--star);
+  mask-size: 360px 360px;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cpath id='s' d='M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z' transform='translate(30 40)'/%3E%3Cuse href='%23s' x='90' y='-20'/%3E%3Cuse href='%23s' x='180' y='20'/%3E%3Cuse href='%23s' x='280' y='-10'/%3E%3Cuse href='%23s' x='40' y='90'/%3E%3Cuse href='%23s' x='140' y='110'/%3E%3Cuse href='%23s' x='240' y='80'/%3E%3Cuse href='%23s' x='310' y='150'/%3E%3Cuse href='%23s' x='-10' y='180'/%3E%3Cuse href='%23s' x='80' y='210'/%3E%3Cuse href='%23s' x='190' y='190'/%3E%3Cuse href='%23s' x='270' y='250'/%3E%3Cuse href='%23s' x='30' y='280'/%3E%3Cuse href='%23s' x='130' y='290'/%3E%3Cuse href='%23s' x='220' y='305'/%3E%3C/svg%3E");
 }

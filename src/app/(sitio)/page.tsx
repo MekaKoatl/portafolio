@@ -2,9 +2,13 @@ import { DesktopIcon } from "@/components/DesktopIcon";
 import { FolderIcon, InfoIcon, LensIcon, MailIcon } from "@/components/icons";
 import { Taskbar } from "@/components/Taskbar";
 import { Window } from "@/components/Window";
+import { reader } from "@/lib/content";
 
-/** Pantalla de inicio: nombre, título, ventana INICIO con las secciones y barra inferior. */
-export default function Home() {
+/**
+ * Pantalla de inicio: nombre, título, ventana INICIO con las secciones y barra inferior.
+ * El nombre y el título salen de Keystatic (`src/content/perfil.json`).
+ */ export default async function Home() {
+  const perfil = await reader.singletons.perfil.readOrThrow();
   return (
     <>
       {/* Botón de tema (sol/luna): por ahora sin acción. */}
@@ -16,10 +20,10 @@ export default function Home() {
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 pt-36 pb-8 text-center sm:pt-8">
         <h1 className="text-[26px] font-bold tracking-[0.02em] text-balance sm:text-[40px]">
-          Carlos Ruiz de Azua Fuentes
+          {perfil.nombre}{" "}
         </h1>
         <p className="mt-2 mb-5 text-lg font-bold sm:text-3xl">
-          Diseñador UI, UX &amp; Digital
+          {perfil.tituloEs}{" "}
         </p>
 
         <Window title="INICIO">

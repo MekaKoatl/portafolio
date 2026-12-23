@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 /** Fuente única del sitio. Queda disponible como la clase `font-mono` de Tailwind. */
 const plexMono = IBM_Plex_Mono({

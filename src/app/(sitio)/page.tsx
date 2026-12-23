@@ -7,7 +7,8 @@ import { reader } from "@/lib/content";
 /**
  * Pantalla de inicio: nombre, título, ventana INICIO con las secciones y barra inferior.
  * El nombre y el título salen de Keystatic (`src/content/perfil.json`).
- */ export default async function Home() {
+ */
+export default async function Home() {
   const perfil = await reader.singletons.perfil.readOrThrow();
   return (
     <>
@@ -20,10 +21,10 @@ import { reader } from "@/lib/content";
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 pt-36 pb-8 text-center sm:pt-8">
         <h1 className="text-[26px] font-bold tracking-[0.02em] text-balance sm:text-[40px]">
-          {perfil.nombre}{" "}
+          {perfil.nombre}
         </h1>
         <p className="mt-2 mb-5 text-lg font-bold sm:text-3xl">
-          {perfil.tituloEs}{" "}
+          {perfil.tituloEs}
         </p>
 
         <Window title="INICIO">

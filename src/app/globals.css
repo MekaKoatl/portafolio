@@ -38,6 +38,18 @@
   --lens-handle: #003e5f;
 }
 
+/*
+ * Escala de escritorio: desde 640 px, el tamaño base (1rem) se ajusta para
+ * conservar las proporciones del mockup (1440 × 1024, donde 1rem = 16px).
+ * Toma el lado que más limita (ancho o alto), con mínimo de 13px y máximo de 20px.
+ * Todo lo medido en rem (casi todas las clases de Tailwind) crece y se encoge junto.
+ */
+@media (width >= 40rem) {
+  html {
+    font-size: clamp(0.8125rem, min(100vw / 90, 100vh / 64), 1.25rem);
+  }
+}
+
 /* Convierte las variables en clases de Tailwind: bg-desk, text-panel-text, border-frame-border… */
 @theme inline {
   --font-mono: var(--font-plex-mono);

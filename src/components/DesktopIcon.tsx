@@ -17,7 +17,7 @@ export function DesktopIcon({ icon, label }: DesktopIconProps) {
   return (
     <button
       type="button"
-      className="flex min-h-16 cursor-pointer items-center gap-4 border-t border-panel-text/25 p-2 text-base tracking-[0.12em] first:border-t-0 sm:w-[115px] sm:flex-col sm:gap-3.5 sm:border-t-0 sm:p-0 sm:text-[15px]"
+      className="flex min-h-16 cursor-pointer items-center gap-4 border-t border-panel-text/25 p-2 text-base tracking-[0.12em] first:border-t-0 sm:w-[7.1875rem] sm:flex-col sm:gap-3.5 sm:border-t-0 sm:p-0 sm:text-[0.9375rem]"
     >
       <Image
         src={icon}

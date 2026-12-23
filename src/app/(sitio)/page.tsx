@@ -19,11 +19,11 @@ export default async function Home() {
       <button
         type="button"
         aria-label="Cambiar tema"
-        className="fixed top-0 left-0 size-60 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-orb-border bg-orb sm:size-[clamp(360px,42vw,600px)]"
+        className="fixed top-0 left-0 size-60 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-orb-border bg-orb sm:size-[37.5rem]"
       />
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 pt-36 pb-8 text-center sm:pt-8">
-        <h1 className="text-[26px] font-bold tracking-[0.02em] text-balance sm:text-[40px]">
+        <h1 className="text-[1.625rem] font-bold tracking-[0.02em] text-balance sm:text-[2.5rem]">
           {perfil.nombre}
         </h1>
         <p className="mt-2 mb-5 text-lg font-bold sm:text-3xl">
@@ -31,7 +31,7 @@ export default async function Home() {
         </p>
 
         <Window title="INICIO">
-          <nav className="flex flex-col p-2 sm:min-h-[356px] sm:flex-row sm:items-center sm:justify-center sm:gap-10">
+          <nav className="flex flex-col p-2 sm:min-h-[22.25rem] sm:flex-row sm:items-center sm:justify-center sm:gap-10">
             <DesktopIcon icon={acerca} label="Acerca de" />
             <DesktopIcon icon={contenido} label="Portafolio" />
             <DesktopIcon icon={correo} label="Contacto" />

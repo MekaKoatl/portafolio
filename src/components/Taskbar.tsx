@@ -1,4 +1,6 @@
-import { SoundIcon, TranslateIcon } from "@/components/icons";
+import Image from "next/image";
+import lenguajes from "@/assets/lenguajes.svg";
+import { SoundIcon } from "@/components/icons";
 
 /**
  * Barra inferior fija: selector de idioma y botón de sonido.
@@ -18,7 +20,11 @@ export function Taskbar() {
             Español
           </span>
         </span>
-        <TranslateIcon className="size-[45px] sm:size-14" />
+        <Image
+          src={lenguajes}
+          alt=""
+          className="size-[45px] object-contain sm:size-14"
+        />
       </button>
       <button
         type="button"

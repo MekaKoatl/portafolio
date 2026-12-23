@@ -1,5 +1,8 @@
+import acerca from "@/assets/acerca.svg";
+import contenido from "@/assets/contenido.svg";
+import correo from "@/assets/correo.svg";
+import mas from "@/assets/mas.svg";
 import { DesktopIcon } from "@/components/DesktopIcon";
-import { FolderIcon, InfoIcon, LensIcon, MailIcon } from "@/components/icons";
 import { Taskbar } from "@/components/Taskbar";
 import { Window } from "@/components/Window";
 import { reader } from "@/lib/content";
@@ -29,10 +32,10 @@ export default async function Home() {
 
         <Window title="INICIO">
           <nav className="flex flex-col p-2 sm:min-h-[356px] sm:flex-row sm:items-center sm:justify-center sm:gap-10">
-            <DesktopIcon icon={<InfoIcon />} label="Acerca de" />
-            <DesktopIcon icon={<FolderIcon />} label="Portafolio" />
-            <DesktopIcon icon={<MailIcon />} label="Contacto" />
-            <DesktopIcon icon={<LensIcon />} label="Links" />
+            <DesktopIcon icon={acerca} label="Acerca de" />
+            <DesktopIcon icon={contenido} label="Portafolio" />
+            <DesktopIcon icon={correo} label="Contacto" />
+            <DesktopIcon icon={mas} label="Links" />
           </nav>
         </Window>
       </main>
